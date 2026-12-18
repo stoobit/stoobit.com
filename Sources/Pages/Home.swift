@@ -13,7 +13,6 @@ struct Home: StaticPage {
             BalanceCare
             StoobitAnalytics
             VitalityPro
-            AllProjects
         }
         .frame(width: .percent(100%))
         .padding(.bottom, 20)
@@ -87,7 +86,7 @@ struct Home: StaticPage {
     }
     var VitalityProImage: some HTML {
         Image(
-            "/assets/vitality_pro_preview.jpeg",
+            "/assets/vitality_pro_preview.png",
             description: "Two screenshots of Vitality Pro."
         )
         .resizable()
@@ -120,7 +119,7 @@ struct Home: StaticPage {
                 let github = "https://github.com/stoobit/Vitality-Pro"
                 
                 Link(target: appstore) {
-                    Span("View on the App Store")
+                    Span("App Store")
                 }
                 .frame(width: buttonWidth)
                 .target(.blank)
@@ -134,7 +133,7 @@ struct Home: StaticPage {
                 .style(.fontWeight, "600")
                 
                 Link(target: github) {
-                    Span("View on GitHub")
+                    Span("GitHub")
                 }
                 .frame(width: buttonWidth)
                 .target(.blank)
@@ -198,7 +197,7 @@ struct Home: StaticPage {
             VStack(spacing: 10) {
                 let buttonWidth: Int = 250
                 let analytics = "https://analytics.stoobit.com/"
-                let check24 = "https://www.talents.check24.de/"
+                let gitHub = "https://github.com/stoobit-analytics/stoobit-analytics-platform"
                 
                 Link(Span("Learn More"), target: analytics)
                     .target(.blank)
@@ -212,8 +211,8 @@ struct Home: StaticPage {
                     .style(.borderRadius, "9999px")
                     .style(.fontWeight, "600")
                 
-                Link(target: check24) {
-                    Span("Check24 Scholarship")
+                Link(target: gitHub) {
+                    Span("GitHub")
                 }
                 .frame(width: buttonWidth)
                 .target(.blank)
@@ -278,32 +277,32 @@ struct Home: StaticPage {
             VStack(spacing: 10) {
                 let buttonWidth: Int = 250
             
-                let testflight = "https://testflight.apple.com/join/cG95srBB"
                 let appstore = "https://apps.apple.com/us/app/balance-care/id6759508081"
+                let github = "https://github.com/stoobit/Balance-Care"
                 
                 Link(target: appstore) {
-                    Span("View on the App Store")
+                    Span("App Store")
                 }
                 .frame(width: buttonWidth)
                 .target(.blank)
                 .style(.display, "inline-block")
                 .style(.padding, "10px 24px")
-                .style(.backgroundColor, "#8DD300")
+                .style(.backgroundColor, "#5856D6")
                 .style(.color, "white")
                 .style(.textDecoration, "none")
-                .border(Color(hex: "#8DD300"), width: 2)
+                .border(Color(hex: "#5856D6"), width: 2)
                 .style(.borderRadius, "9999px")
                 .style(.fontWeight, "600")
                 
-                Link(target: testflight) {
-                    Span("Join TestFlight")
+                Link(target: github) {
+                    Span("GitHub")
                 }
                 .frame(width: buttonWidth)
                 .target(.blank)
                 .style(.display, "inline-block")
                 .style(.padding, "10px 24px")
                 .style(.backgroundColor, "#00000000")
-                .border(Color(hex: "#8DD300"), width: 2)
+                .border(Color(hex: "#5856D6"), width: 2)
                 .style(.color, "black")
                 .style(.textDecoration, "none")
                 .style(.borderRadius, "9999px")
@@ -318,28 +317,24 @@ struct Home: StaticPage {
     // All Projects
     var AllProjects: some HTML {
         HStack(alignment: .center) {
-            ZStack {
-                VStack {
-                    ForEach(1...5) { _ in
-                       Text(generateString())
-                            .style(.whiteSpace, "nowrap")
-                            .font(.small)
-                            .foregroundStyle(Color.gray.opacity(0.5))
-                    }
-                }
-                .frame(width: .percent(100%))
-                
-                Link(Span("All Projects"), target: Projects())
-                    .border(Color(hex: "#F5F5F8"), width: 5)
-                    .frame(minWidth: 150)
-                    .style(.display, "inline-block")
-                    .style(.padding, "10px 24px")
-                    .background(Color.bootstrapBlue)
-                    .style(.color, "white")
-                    .style(.textDecoration, "none")
-                    .style(.borderRadius, "9999px")
-                    .style(.fontWeight, "600")
-                    .style(.textAlign, "center")
+            VStack {
+                Divider()
+            }
+            
+            Link(Span("All Projects"), target: Projects())
+                .border(Color(hex: "#F5F5F8"), width: 5)
+                .frame(minWidth: 150)
+                .style(.display, "inline-block")
+                .style(.padding, "10px 24px")
+                .background(Color.bootstrapBlue)
+                .style(.color, "white")
+                .style(.textDecoration, "none")
+                .style(.borderRadius, "9999px")
+                .style(.fontWeight, "600")
+                .style(.textAlign, "center")
+            
+            VStack {
+                Divider()
             }
         }
         .style(.justifyContent, "center")
