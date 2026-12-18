@@ -22,7 +22,7 @@ struct AboutMe: StaticPage {
                         .font(.title2)
                         .fontWeight(.bold)
                     
-                    Text("Indie Developer & Student")
+                    Text("Software Developer & Student")
                         .foregroundStyle(Color.gray)
                 }
             }
@@ -31,7 +31,12 @@ struct AboutMe: StaticPage {
             VStack(alignment: .leading, spacing: 35) {
                 Span {
                     """
-                    Hello, I’m Till. I’m \(age) years old and live in Munich, Germany. As a full-time high school student, I spend my free time developing iOS apps – combining clean UI with practical features.
+                    Hi, I’m Till. I’m \(age) years old and live in Munich, Germany. I study Media Informatics at LMU Munich and work as a working student in software development at 
+                    """
+                    Link("CHECK24", target: "https://www.check24.de/")
+                        .target(.blank)
+                    """
+                    .
                     <br/>
                     <br/>
                     Over the past years, I’ve built several apps, some of which are now live on the App Store and used by users all over the world.
@@ -68,26 +73,18 @@ struct AboutMe: StaticPage {
         ListElement(
             title: "Highlights",
             items: [
-                Span("Swift Student Challenge 2024 Winner"),
-                Span("Check24 Student Scholarship Participant"),
-                Span {
-                    "Developer of "
-                    
-                    Link("Productivity Pro", target: "https://apps.apple.com/us/app/productivity-pro/id6449678571"
-                    ).target(.blank)
-                    
-                    " – Used by Schools Worldwide"
-                }
+                Span("Dr. Hans Riegel Subject Award"),
+                Span("CHECK24 Student Scholarship Participant"),
+                Span("Swift Student Challenge 2024 Winner")
             ]
         ),
         ListElement(
             title: "Technical Skills",
             items: [
                 Span("iOS Development: Swift, Objective-C, SwiftUI, UIKit"),
-                Span("Web Development: HTML, CSS, JavaScript, TypeScript, React"),
                 Span("Backend Development: Go, Java"),
                 Span {
-                    Link("Machine Learning", target: "/W-Seminararbeit Neuronale Netze.pdf")
+                    Link("Machine Learning", target: "../W-Seminararbeit%20Neuronale%20Netze.pdf")
                         .target(.blank)
                 }
             ]

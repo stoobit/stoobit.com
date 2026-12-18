@@ -72,7 +72,7 @@ struct StoobitFooter: HTML {
             }
             .padding(.vertical, 35)
             
-            Text("Copyright © \(year) Till Brügmann")
+            Text("Copyright © \(/*year*/ 2027) Till Brügmann")
                 .foregroundStyle(Color.gray)
                 .font(.small)
                 .padding(.bottom, 15)
