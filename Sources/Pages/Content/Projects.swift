@@ -17,137 +17,16 @@ struct Projects: StaticPage {
             Text("Projects")
                 .font(.title1)
                 .fontWeight(.bold)
-                .padding(.leading, 20)
             
-            Grid(spacing: 15) {
+            VStack(spacing: 20) {
                 ForEach(projects) { project in
-                    VStack {
-                        ZStack {
-                            Image(decorative: "/assets/\(project.headerImage)")
-                                .resizable()
-                                .frame(
-                                    width: .percent(60%),
-                                    height: .px(160)
-                                )
-                                .style(.objectFit, "contain")
-                        }
-                        .frame(minWidth: .percent(100%), minHeight: .px(250))
-                        .background(project.headerGradient)
-                        
-                        VStack(spacing: 35) {
-                            VStack(alignment: .leading) {
-                                Text(project.title)
-                                    .font(.title3)
-                                    .fontWeight(.bold)
-                                
-                                Text(project.subtitle)
-                                    .foregroundStyle(Color.gray)
-                            }
-                            .frame(minWidth: .percent(100%))
-                            
-                            VStack(spacing: 10) {
-                                let buttonWidth: Int = 250
-                                
-                                if let title = project.secondaryTitle,
-                                   let destination = project.secondaryDestination {
-                                    
-                                    if project.title == "Urban Green" {
-                                        Button("Demo Video") {
-                                            ShowModal(id: "urbangreen")
-                                        }
-                                        .frame(width: buttonWidth)
-                                        .style(.display, "inline-block")
-                                        .style(.padding, "10px 24px")
-                                        .style(.backgroundColor, "#007BFF")
-                                        .style(.color, "white")
-                                        .style(.textDecoration, "none")
-                                        .style(.borderRadius, "9999px")
-                                        .style(.fontWeight, "600")
-                                        .style(.textAlign, "center")
-                                        .border(Color.bootstrapBlue, width: 2)
-                                    } else {
-                                        Link(target: project.primaryDestination) {
-                                            Span(project.primaryTitle)
-                                        }
-                                        .frame(width: buttonWidth)
-                                        .target(.blank)
-                                        .style(.display, "inline-block")
-                                        .style(.padding, "10px 24px")
-                                        .style(.backgroundColor, "#007BFF")
-                                        .style(.color, "white")
-                                        .style(.textDecoration, "none")
-                                        .style(.borderRadius, "9999px")
-                                        .style(.fontWeight, "600")
-                                        .style(.textAlign, "center")
-                                        .border(Color.bootstrapBlue, width: 2)
-                                    }
-                                    
-                                    Link(target: destination) {
-                                        Span(title)
-                                    }
-                                    .frame(width: buttonWidth)
-                                    .target(.blank)
-                                    .style(.display, "inline-block")
-                                    .style(.padding, "10px 24px")
-                                    .style(.backgroundColor, "#00000000")
-                                    .style(.color, "black")
-                                    .style(.textDecoration, "none")
-                                    .style(.borderRadius, "9999px")
-                                    .style(.fontWeight, "600")
-                                    .style(.textAlign, "center")
-                                    .border(Color.bootstrapBlue, width: 2)
-                                } else {
-                                    Link(target: " ") {
-                                        Span("Hello, World")
-                                    }
-                                    .frame(width: buttonWidth)
-                                    .target(.blank)
-                                    .style(.display, "inline-block")
-                                    .style(.padding, "10px 24px")
-                                    .style(.backgroundColor, "#00000000")
-                                    .style(.color, "#00000000")
-                                    .style(.textDecoration, "none")
-                                    .style(.borderRadius, "9999px")
-                                    .style(.fontWeight, "600")
-                                    .style(.textAlign, "center")
-                                    .style(.pointerEvents, "none")
-                                    .border(Color(hex: "#00000000"), width: 2)
-                                    .style(.userSelect, "none")
-                                    .cursor(.default)
-                                    
-                                    Link(target: project.primaryDestination) {
-                                        Span(project.primaryTitle)
-                                    }
-                                    .frame(width: buttonWidth)
-                                    .target(.blank)
-                                    .style(.display, "inline-block")
-                                    .style(.padding, "10px 24px")
-                                    .style(.backgroundColor, "#007BFF")
-                                    .style(.color, "white")
-                                    .style(.textDecoration, "none")
-                                    .style(.borderRadius, "9999px")
-                                    .style(.fontWeight, "600")
-                                    .style(.textAlign, "center")
-                                    .border(Color.bootstrapBlue, width: 2)
-                                }
-                                
-                                Text(project.plattformString())
-                                    .foregroundStyle(Color.gray)
-                                    .font(.small)
-                            }
-                        }
-                        .frame(minWidth: .percent(100%))
-                        .padding(20)
-                    }
-                    .frame(minWidth: .px(330))
-                    .clipped()
-                    .cornerRadius(27)
-                    .background(Color(hex: "#F5F5F8"))
-                    .margin(15)
+                    projectRow(for: project)
                 }
             }
+            .frame(width: .percent(100%))
         }
         .padding(.vertical, 40)
+        .padding(.horizontal, 20)
         
         Modal(id: "urbangreen") {
             Embed(youTubeID: "IiVwdiye4EQ", title: "Urban Green Demo")
@@ -155,6 +34,91 @@ struct Projects: StaticPage {
                 .frame(minHeight: .percent(100%), maxHeight: .percent(100%))
         }
         .size(.xLarge)
+    }
+    
+    @HTMLBuilder
+    private func projectRow(for project: Project) -> some HTML {
+        Section {
+            ZStack {
+                Image(decorative: "/assets/\(project.headerImage)")
+                    .resizable()
+                    .frame(
+                        width: .percent(60%),
+                        height: .px(110)
+                    )
+                    .style(.objectFit, "contain")
+            }
+            .class("col-12 col-md-4 col-lg-3")
+            .frame(minHeight: .px(180))
+            .background(project.headerGradient)
+            
+            Section {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(project.title)
+                        .font(.title3)
+                        .fontWeight(.bold)
+                    
+                    Text(project.subtitle)
+                        .foregroundStyle(Color.gray)
+                    
+                    Text(project.plattformString())
+                        .foregroundStyle(Color.gray)
+                        .font(.small)
+                        .padding(.top, 6)
+                }
+                .class("justify-content-center align-self-stretch align-self-lg-center")
+                
+                VStack(spacing: 10) {
+                    if project.title == "Urban Green" {
+                        Button("Demo Video") {
+                            ShowModal(id: "urbangreen")
+                        }
+                        .projectActionButton(isPrimary: true)
+                    } else {
+                        Link(target: project.primaryDestination) {
+                            Span(project.primaryTitle)
+                        }
+                        .target(.blank)
+                        .projectActionButton(isPrimary: true)
+                    }
+                    
+                    if let title = project.secondaryTitle,
+                       let destination = project.secondaryDestination {
+                        Link(target: destination) {
+                            Span(title)
+                        }
+                        .target(.blank)
+                        .projectActionButton(isPrimary: false)
+                    }
+                }
+                .class("flex-grow-0 flex-shrink-0 align-self-center align-self-md-start align-self-lg-center")
+            }
+            .class("col-12 col-md-8 col-lg-9 d-flex flex-column flex-lg-row align-items-start align-items-lg-center justify-content-between gap-4")
+            .padding(.vertical, 24)
+            .padding(.horizontal, 32)
+        }
+        .class("row g-0 align-items-stretch")
+        .frame(width: .percent(100%))
+        .clipped()
+        .cornerRadius(27)
+        .background(Color(hex: "#F5F5F8"))
+    }
+}
+
+private extension InlineElement {
+    func projectActionButton(isPrimary: Bool, width: Int = 250) -> some InlineElement {
+        self
+            .frame(width: width)
+            .style(.maxWidth, "100%")
+            .style(.display, "inline-block")
+            .style(.padding, "10px 24px")
+            .style(.backgroundColor, isPrimary ? "#007BFF" : "#00000000")
+            .style(.color, isPrimary ? "white" : "black")
+            .style(.textDecoration, "none")
+            .style(.borderRadius, "9999px")
+            .style(.fontWeight, "600")
+            .style(.textAlign, "center")
+            .border(Color.bootstrapBlue, width: 2)
     }
 }
 
@@ -190,6 +154,23 @@ struct Project: Identifiable {
 
 @MainActor
 let projects: [Project] = [
+    Project(
+        title: "Balance Care",
+        subtitle: "Stay independent longer.",
+        headerImage: "squirrel.svg",
+        headerGradient: Gradient(
+            colors: [
+                Color(hex: "#FFFFFF"),
+                Color(hex: "#F5F5F8"),
+            ],
+            type: .linear(angle: 0)
+        ),
+        primaryTitle: "View on the App Store",
+        primaryDestination: "https://apps.apple.com/us/app/balance-care/id6759508081",
+        secondaryTitle: "Join TestFlight",
+        secondaryDestination: "https://testflight.apple.com/join/cG95srBB",
+        plattforms: ["iOS"]
+    ),
     Project(
         title: "Productivity Pro",
         subtitle: "Notes, Schedules & To-Dos.",
@@ -260,23 +241,6 @@ let projects: [Project] = [
         ),
         primaryTitle: "View on the App Store",
         primaryDestination: "https://apps.apple.com/us/app/philosophai/id6761296125",
-        plattforms: ["iPadOS", "iOS", "macOS"]
-    ),
-    Project(
-        title: "Balance Care",
-        subtitle: "Stay independent longer.",
-        headerImage: "squirrel.svg",
-        headerGradient: Gradient(
-            colors: [
-                Color(hex: "#FFFFFF"),
-                Color(hex: "#F5F5F8"),
-            ],
-            type: .linear(angle: 0)
-        ),
-        primaryTitle: "View on the App Store",
-        primaryDestination: "https://apps.apple.com/us/app/balance-care/id6759508081",
-        secondaryTitle: "Join TestFlight",
-        secondaryDestination: "https://testflight.apple.com/join/cG95srBB",
         plattforms: ["iOS"]
     ),
     Project(
